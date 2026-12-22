@@ -9,6 +9,9 @@ import { Booking } from "./Booking";
 import { Confirmation } from "./Confirmation";
 import { Login } from "./Login";
 import { Panel } from "./Panel";
+import { PatientPage } from "./PatientPage";
+import { Patients } from "./Patients";
+import { StaffLayout } from "./StaffLayout";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -17,7 +20,11 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/" element={<Booking />} />
         <Route path="/confirmada" element={<Confirmation />} />
         <Route path="/acceso" element={<Login />} />
-        <Route path="/panel" element={<Panel />} />
+        <Route element={<StaffLayout />}>
+          <Route path="/panel" element={<Panel />} />
+          <Route path="/pacientes" element={<Patients />} />
+          <Route path="/pacientes/:id" element={<PatientPage />} />
+        </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

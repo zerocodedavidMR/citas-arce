@@ -14,4 +14,35 @@ export type Appointment = {
   patient_name: string;
   phone: string;
   email: string;
+  patient_id: string;
+  patient_comment: string | null;
+  instructions: string | null;
+};
+
+export type Treatment = {
+  id: string;
+  description: string;
+  tooth: string | null;
+  dentist: string;
+  status: "pendiente" | "realizado";
+  treatment_date: string | null;
+};
+
+export type PatientRecord = {
+  patient: { id: string; full_name: string; phone: string; email: string };
+  appointments: Pick<
+    Appointment,
+    "id" | "treatment" | "dentist" | "appointment_date" | "start_time" | "patient_comment" | "instructions"
+  >[];
+  treatments: Treatment[];
+  notes: { id: string; body: string; author_name: string; created_at: string }[];
+  accesses: { id: number; user_name: string; accessed_at: string }[];
+};
+
+export type PatientSummary = {
+  id: string;
+  full_name: string;
+  phone: string;
+  next_date: string | null;
+  next_time: string | null;
 };

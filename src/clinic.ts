@@ -42,3 +42,12 @@ export const isBookable = (day: string, time: string) => {
   const now = clinicNow();
   return day > now.day || (day === now.day && time > now.time);
 };
+
+export const shortDay = (day: string) =>
+  formatDay(day, { day: "numeric", month: "short", year: "numeric" });
+
+export const formatMoment = (iso: string) =>
+  new Date(iso).toLocaleString("es-ES", {
+    day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+    timeZone: "Europe/Madrid",
+  });

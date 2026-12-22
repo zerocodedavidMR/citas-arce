@@ -8,9 +8,9 @@ import {
 import { supabase } from "./supabase";
 
 type Field = "treatment" | "dentist" | "day" | "time" | "name" | "phone" | "email";
-type Values = Record<Field, string>;
+type Values = Record<Field | "comment", string>;
 
-const EMPTY: Values = { treatment: "", dentist: "", day: "", time: "", name: "", phone: "", email: "" };
+const EMPTY: Values = { treatment: "", dentist: "", day: "", time: "", name: "", phone: "", email: "", comment: "" };
 const ORDER: Field[] = ["treatment", "dentist", "day", "time", "name", "phone", "email"];
 
 const validate = (v: Values) => {
@@ -69,7 +69,7 @@ export function Booking() {
     return () => window.removeEventListener("focus", refresh);
   }, [loadBusy]);
 
-  const set = (field: Field, value: string) => {
+  const set = (field: Field | "comment", value: string) => {
     setValues((v) => ({
       ...v,
       [field]: value,
@@ -95,7 +95,7 @@ export function Booking() {
     setSending(true);
     const { error } = await supabase.rpc("book_appointment", {
       p_treatment: values.treatment, p_dentist: dentist, p_date: day, p_time: values.time,
-      p_name: values.name, p_phone: values.phone, p_email: values.email,
+      p_name: values.name, p_phone: values.phone, p_email: values.email, p_comment: values.comment,
     });
     setSending(false);
     if (!error) {
@@ -240,6 +240,16 @@ export function Booking() {
             {input("name", "Nombre", { autoComplete: "name", maxLength: 100 })}
             {input("phone", "Teléfono", { type: "tel", autoComplete: "tel", maxLength: 25 })}
             {input("email", "Correo", { type: "email", autoComplete: "email", maxLength: 254 })}
+            <div className="field">
+              <label htmlFor="campo-comment">Comentario para la clínica (opcional)</label>
+              <textarea
+                id="campo-comment" rows={3} maxLength={500} value={values.comment}
+                onChange={(e) => set("comment", e.target.value)} aria-describedby="ayuda-comment"
+              />
+              <p className="hint" id="ayuda-comment">
+                Por ejemplo, si vienes con un menor o necesitas acceso sin escaleras.
+              </p>
+            </div>
           </fieldset>
 
           {day && values.time && (
