@@ -11,6 +11,8 @@ import { Login } from "./Login";
 import { Panel } from "./Panel";
 import { PatientPage } from "./PatientPage";
 import { Patients } from "./Patients";
+import { Prices } from "./Prices";
+import { QuotePage } from "./QuotePage";
 import { StaffLayout } from "./StaffLayout";
 
 createRoot(document.getElementById("root")!).render(
@@ -24,6 +26,8 @@ createRoot(document.getElementById("root")!).render(
           <Route path="/panel" element={<Panel />} />
           <Route path="/pacientes" element={<Patients />} />
           <Route path="/pacientes/:id" element={<PatientPage />} />
+          <Route path="/pacientes/:id/presupuestos/:quoteId" element={<QuotePage />} />
+          <Route path="/tarifa" element={<Prices />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

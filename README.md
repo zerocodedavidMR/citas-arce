@@ -7,7 +7,8 @@ App de citas de la Clínica Dental Arce. React + Vite, con Supabase como base de
 | `/` | El paciente pide cita, sin registrarse |
 | `/acceso` | La clínica inicia sesión |
 | `/panel` | La clínica ve las citas de hoy y de la semana |
-| `/pacientes` | La clínica busca pacientes y abre su ficha |
+| `/pacientes` | La clínica busca pacientes, abre su ficha, hace presupuestos y adjunta facturas |
+| `/tarifa` | Precios que se ofrecen al hacer un presupuesto |
 
 ## Puesta en marcha
 
@@ -25,3 +26,8 @@ Las reglas (horario, huecos ocupados, campos obligatorios y permisos) se cumplen
 - La ficha se reconoce por teléfono y nombre, sin distinguir acentos ni mayúsculas. Una familia puede compartir teléfono.
 - Solo se lee con `open_patient_record()`, que anota quién la abre. El personal no tiene acceso directo a tratamientos, notas ni accesos.
 - Las notas internas no se modifican ni se borran.
+
+## Presupuestos y facturas
+
+- Un presupuesto solo se puede cambiar mientras está pendiente. Los importes se guardan en céntimos.
+- La app no emite facturas: guarda en el almacén privado `facturas` el PDF del programa de facturación de la clínica.

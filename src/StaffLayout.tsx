@@ -31,8 +31,9 @@ export function StaffLayout() {
         <nav className="staff-nav" aria-label="Clínica">
           <NavLink to="/panel">Citas</NavLink>
           <NavLink to="/pacientes">Pacientes</NavLink>
+          <NavLink to="/tarifa">Tarifa</NavLink>
           <button type="button" onClick={() => void supabase.auth.signOut({ scope: "local" })}>
-            Cerrar sesión
+            Salir
           </button>
         </nav>
       </header>

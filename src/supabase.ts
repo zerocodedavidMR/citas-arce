@@ -28,6 +28,36 @@ export type Treatment = {
   treatment_date: string | null;
 };
 
+export type QuoteItem = {
+  description: string;
+  tooth: string | null;
+  quantity: number;
+  unit_price_cents: number;
+};
+
+export type Quote = {
+  id: string;
+  year: number;
+  number: number;
+  dentist: string;
+  status: "pendiente" | "aceptado" | "rechazado";
+  valid_until: string | null;
+  notes: string | null;
+  created_at: string;
+  decided_at: string | null;
+  items: QuoteItem[];
+};
+
+export type Invoice = {
+  id: string;
+  number: string;
+  issued_on: string;
+  amount_cents: number;
+  file_path: string;
+};
+
+export type Price = { id: string; name: string; price_cents: number; active: boolean };
+
 export type PatientRecord = {
   patient: { id: string; full_name: string; phone: string; email: string };
   appointments: Pick<
@@ -36,6 +66,8 @@ export type PatientRecord = {
   >[];
   treatments: Treatment[];
   notes: { id: string; body: string; author_name: string; created_at: string }[];
+  quotes: Quote[];
+  invoices: Invoice[];
   accesses: { id: number; user_name: string; accessed_at: string }[];
 };
 
